@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { width: 300px; transition: background .4s; }
+  .reloj { position: relative; width: 190px; height: 190px; margin: 6px auto 10px; }
+  .reloj svg { transform: rotate(-90deg); }
+  .reloj .t { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .reloj .t b { font-size: 40px; font-variant-numeric: tabular-nums; }
+  .reloj .t span { max-width: 140px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #arco { transition: stroke-dashoffset .9s linear, stroke .4s; }
+  .presets { display: flex; gap: 5px; margin: 8px 0; }
+  .presets button { flex: 1; padding: 5px 0; }
+  .presets button.on { border-color: var(--acc); color: var(--acc); }
+  #go { width: 100%; padding: 12px; font-size: 16px; font-weight: 700; border: none; color: #fff; }
+  .botones { display: flex; gap: 6px; margin-top: 6px; } .botones button { flex: 1; }
+  .hist li { display: flex; justify-content: space-between; }
+  .estilo { display: flex; gap: 6px; } .estilo button.on { border-color: var(--acc); color: var(--acc); }
+</style></head>
+<body>
+  <header><h1>⏲ Timebox</h1><span class="muted small" style="margin-left:auto" id="hoyTotal"></span></header>
+  <main>
+    <div class="reloj">
+      <svg width="190" height="190"><circle cx="95" cy="95" r="84" fill="none" stroke="#2b2e3a" stroke-width="12"/><circle id="arco" cx="95" cy="95" r="84" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="0"/></svg>
+      <div class="t"><b id="tiempo">25:00</b><span class="muted" id="tareaVer"></span></div>
+    </div>
+    <div id="config">
+      <input type="text" id="tarea" placeholder="¿En qué vas a trabajar?" maxlength="60">
+      <div class="presets" id="presets"><button data-m="5">5</button><button data-m="15">15</button><button data-m="25">25</button><button data-m="45">45</button><button data-m="60">60</button></div>
+      <div class="row" style="margin-bottom:8px"><span class="muted small">Minutos</span><input type="number" id="min" min="1" max="600" value="25" style="width:80px"></div>
+    </div>
+    <button id="go">Empezar</button>
+    <div class="botones" id="extras" hidden><button id="pausa">❚❚ Pausa</button><button id="mas5">+5 min</button></div>
+    <h2>Colores</h2>
+    <div class="estilo"><button data-e="secuencial">En orden</button><button data-e="azar">Al azar</button></div>
+    <h2>Hoy</h2>
+    <ul class="list hist small" id="hist"></ul>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
